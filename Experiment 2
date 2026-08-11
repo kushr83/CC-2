@@ -1,4 +1,4 @@
-EXPERIMENT 2 – SEARCH INSERT POSITION (LEETCODE 35)
+EXPERIMENT 2.1 – SEARCH INSERT POSITION (LEETCODE 35)
 AIM -
 To find the index of a target element in a sorted array using the Binary Search algorithm. If the target is not present, determine the index where it should be inserted to maintain the sorted order.
 ALGORITHM -
@@ -37,5 +37,67 @@ public:
         }
 
         return low;
+    }
+};
+
+
+EXPERIMENT 2.2 – IMPLEMENT QUEUE USING STACKS (LEETCODE 232)
+AIM -
+
+To implement a FIFO (First In First Out) queue using only two stacks in C++.
+
+ALGORITHM -
+Start.
+Create two stacks, input and output.
+To push an element, insert it into the input stack.
+To pop an element, check whether the output stack is empty.
+If output is empty, transfer all elements from input stack to output stack.
+The element at the top of output is the front element of the queue.
+Remove and return the top element from output.
+To peek, transfer elements if necessary and return the top element of output.
+To check whether the queue is empty, check whether both input and output stacks are empty.
+Perform the required queue operations using the above methods.
+End.
+CODE -
+#include <stack>
+using namespace std;
+
+class MyQueue {
+private:
+    stack<int> input;
+    stack<int> output;
+
+public:
+
+    void push(int x) {
+        input.push(x);
+    }
+
+    int pop() {
+        if (output.empty()) {
+            while (!input.empty()) {
+                output.push(input.top());
+                input.pop();
+            }
+        }
+
+        int front = output.top();
+        output.pop();
+        return front;
+    }
+
+    int peek() {
+        if (output.empty()) {
+            while (!input.empty()) {
+                output.push(input.top());
+                input.pop();
+            }
+        }
+
+        return output.top();
+    }
+
+    bool empty() {
+        return input.empty() && output.empty();
     }
 };
